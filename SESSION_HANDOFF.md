@@ -950,6 +950,7 @@ Full checklist with all sub-items and completion history: **`TODO.md`**.
 
 ## Log
 
+- 2026-11-22: master.yaml `lgchem` company renamed "LG Chem Life Science (Thailand) Ltd." → "LG Chem Life Science Ltd." (user does not want location labelled); backup synced. Only affects future renders.
 - 2026-11-20: Added locations toggle (default off) — CLI flag, env var, web checkbox; 95 tests pass; image rebuild pending.
 - 2026-11-18: Portfolio URL is now chantamas.com (was jjoopjip.github.io): edited `master.yaml` line 63 (backup auto-syncs) and re-rendered resume + cover letter for genericbd-bdspecialist-2026-11-10. Other older output/ folders still show the old URL.
 - **2026-11-17** — Automated tailor run: `output/origins-online-commerce-planning-manager-2026-11-17/` — exit 1, 44% coverage, ~$1.92, sonnet *(logged automatically by scripts/append_handoff_log.py)*
