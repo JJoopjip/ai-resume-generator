@@ -15,6 +15,10 @@
 #                                              or low-match runs (RESUME_GEN_FAST=1
 #                                              does the same). Combines with --cover.
 #
+#   resume-gen <job-description-file> --pages=2   Allow a second resume page (default 1) for
+#                                              long histories. Page 2 is kept only if it
+#                                              carries real content. Cover letters stay 1 page.
+#
 #   resume-gen cover-letter <output-dir>       Draft + render a cover letter for a
 #                                              resume you ALREADY generated — points
 #                                              at that output/<slug>/ folder and
@@ -63,9 +67,13 @@ while [ "$_n" -gt 0 ]; do
   _a="$1"; shift
   if [ "$_a" = "--fast" ]; then FAST=1
   elif [ "$_a" = "--locations" ]; then export RESUME_GEN_LOCATIONS=1
+  elif [ "${_a#--pages=}" != "$_a" ]; then RESUME_GEN_MAX_PAGES="${_a#--pages=}"
   else set -- "$@" "$_a"; fi
   _n=$((_n - 1))
 done
+
+case "${RESUME_GEN_MAX_PAGES:-1}" in 1|2) ;; *) echo "resume-gen: --pages must be 1 or 2." >&2; exit 4 ;; esac
+export RESUME_GEN_MAX_PAGES="${RESUME_GEN_MAX_PAGES:-1}"
 
 # ---- Deterministic (no-LLM) subcommands run in the container -----------------
 case "${1:-}" in
@@ -79,6 +87,7 @@ case "${1:-}" in
       -v resume-gen-tectonic-cache:/home/appuser/.cache/Tectonic \
       -e RESUME_GEN_MASTER="${RESUME_GEN_MASTER:-master.yaml}" \
       -e RESUME_GEN_LOCATIONS="${RESUME_GEN_LOCATIONS:-0}" \
+      -e RESUME_GEN_MAX_PAGES="${RESUME_GEN_MAX_PAGES:-1}" \
       resume-gen "$@"
     ;;
   eval)
@@ -307,6 +316,19 @@ else
   COVER_REPORT=""
 fi
 
+PAGES_TASK=""
+if [ "$RESUME_GEN_MAX_PAGES" = "2" ]; then
+  PAGES_TASK="
+PAGE LIMIT OVERRIDE (this run only): the user allows up to 2 resume pages
+(prompt §6b). Wherever steps 4-6 and the prompt say one page, read it as: aim
+for ONE page, and use a second only for real, relevant content. Exit 0 with
+page_count 2 is a valid finish; \`fit.lines_over\` then means lines on page 2.
+If page 2 would hold fewer than 12 lines, trim back to one page instead; if it
+holds 12 or more, keep it and do not pad it. Never exceed 2 pages. Do not use
+the fill-the-page rule on page 2. Everything else (verbatim facts, hard rules)
+is unchanged."
+fi
+
 TASK="Non-interactive tailored-application run. Working directory: $(pwd).
 Follow prompts/tailor_resume.md exactly as your specification. Job description
 file: $JD
@@ -351,7 +373,7 @@ Do all of this without asking any questions:
    highlights, trimmed skills), with the FULL verbatim text of each omitted
    bullet (never just its id), a never-selected-vs-overflow-cut category, and a
    reason. Reflect the final rendered state.
-$COVER_TASK
+$COVER_TASK$PAGES_TASK
 Do NOT edit SESSION_HANDOFF.md yourself: the launcher appends this run's Log
 entry automatically once your session ends (scripts/append_handoff_log.py) —
 CLAUDE.md's usual every-agent-updates-the-handoff rule is deliberately

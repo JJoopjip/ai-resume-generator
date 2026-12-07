@@ -43,6 +43,13 @@ EXIT_SUCCESS = 0
 EXIT_VALIDATION_FAILURE = 1
 EXIT_RENDER_ERROR = 2
 EXIT_OVERFLOW = 3
+
+# Resume page limit. Default 1 (the tight one-page baseline). `resume-gen <jd> --pages=2` (or
+# RESUME_GEN_MAX_PAGES=2) allows a second page for long histories; never more than 2. Cover letters stay at 1.
+try:
+    MAX_PAGES = max(1, min(2, int(os.environ.get("RESUME_GEN_MAX_PAGES", "1"))))
+except ValueError:
+    MAX_PAGES = 1
 EXIT_USAGE_ERROR = 4
 
 
@@ -248,7 +255,7 @@ def cmd_render(args: argparse.Namespace) -> int:
     # On overflow the instance will be trimmed and re-rendered, so a DOCX written
     # now is immediately superseded — skip it and let the caller iterate on the
     # PDF page count alone. The DOCX is produced only on the final, 1-page render.
-    if page_count > 1:
+    if page_count > MAX_PAGES:
         over = f" ~{fit['lines_over']} line(s) over" if fit else ""
         _log(f"⚠ OVERFLOW — {page_count} pages (exit 3),{over or ' drop the lowest-priority bullet'}. "
              "Trim about that much and re-run. (DOCX deferred until 1 page.)")
@@ -273,7 +280,9 @@ def cmd_render(args: argparse.Namespace) -> int:
     output_files = {"pdf": str(pdf_result["pdf_path"]), "docx": str(docx_path)}
 
     room = f"  (~{fit['lines_free']} line(s) of room left)" if fit and fit.get("lines_free") else ""
-    _log(f"✓ done — 1 page.{room}  PDF: {output_files['pdf']}")
+    if page_count > 1:
+        room = f"  (page 2 holds ~{fit['lines_over']} line(s))" if fit and fit.get("lines_over") else ""
+    _log(f"✓ done — {page_count} page(s).{room}  PDF: {output_files['pdf']}")
     _log(f"                  DOCX: {output_files['docx']}")
     _emit("render", True, [], page_count, output_files, coverage=coverage, fit=fit)
     return EXIT_SUCCESS

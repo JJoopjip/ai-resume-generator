@@ -70,6 +70,7 @@ target company's culture.
 | Generate a resume **and** a cover letter | `./resume-gen jd.txt --cover` |
 | Add a cover letter to a resume you already made | `./resume-gen cover-letter output/<folder>` |
 | Use the cheaper/faster AI for a routine or bulk application | `./resume-gen jd.txt --fast` |
+| Allow a second resume page (default is one) | `./resume-gen jd.txt --pages=2` |
 | Just re-build the PDF from an existing draft (no AI) | `./resume-gen render --instance output/<folder>/instance.yaml` |
 | Check a draft is valid without building anything | `./resume-gen validate --instance output/<folder>/instance.yaml` |
 | Compare two AI settings head-to-head on one posting | `./resume-gen eval jd.txt` (see below) |

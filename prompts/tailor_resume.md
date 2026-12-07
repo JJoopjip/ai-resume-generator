@@ -511,6 +511,15 @@ and report to the user: "Cannot fit one page without further human
 trimming" — do not shrink fonts/margins/facts to force it, and do not keep
 looping past the cap.
 
+### 6b. Optional second page (only when the task says so)
+
+Default is one page and everything above stands. When the launcher runs with
+`--pages=2` it adds a "PAGE LIMIT OVERRIDE" to the task: the renderer then
+accepts a 2-page result (exit 0, `page_count` 2, `fit.lines_over` = lines on
+page 2). Use it only when relevant verbatim content is left over: a page 2 with
+fewer than 12 lines means trim back to one page, and the fill-the-page rule does
+not apply to page 2. Never exceed 2 pages; cover letters stay at one.
+
 ### 6a. Always leave a viewable PDF (even on failure)
 
 A tailoring run must **never** end without a rendered PDF the human can open

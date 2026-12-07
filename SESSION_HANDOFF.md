@@ -950,6 +950,14 @@ Full checklist with all sub-items and completion history: **`TODO.md`**.
 
 ## Log
 
+- 2026-12-07: Added opt-in `--pages=2` (RESUME_GEN_MAX_PAGES=2; default stays 1; page 2 kept only if 12+ lines; image rebuilt). master.yaml: 7 truthful skill items added (partnerships, opportunity assessment, project coordination, vendor selection, clinical research/CRO, HCP education, regulatory & quality standards), each backed by an existing bullet.
+- **2026-12-07** — Automated tailor run: `output/cancer-care-alberta-clinical-trials-coordinator-2026-12-07/` — 1 page(s), 16% coverage, ~$2.27, sonnet *(logged automatically by scripts/append_handoff_log.py)*
+- **2026-12-07** — Automated tailor run: `output/alimentiv-clinical-project-manager-2026-12-07/` — 1 page(s), 20% coverage, ~$3.05, sonnet *(logged automatically by scripts/append_handoff_log.py)*
+- **2026-12-07** — Automated tailor run: `output/sterimax-business-development-associate-2026-12-07/` — 1 page(s), 16% coverage, ~$2.59, sonnet *(logged automatically by scripts/append_handoff_log.py)*
+- **2026-12-06** — Automated tailor run: `output/google-digitalstrategylead-2026-12-06/` — 1 page(s), 24% coverage, ~$2.96, sonnet *(logged automatically by scripts/append_handoff_log.py)*
+- **2026-12-06** — Automated tailor run: `output/cencora-patient-support-2026-12-06/` — 1 page(s), 0% coverage, ~$2.92, sonnet *(logged automatically by scripts/append_handoff_log.py)*
+- **2026-12-05** — Automated tailor run: `output/sp-global-operations-analyst-2026-12-05/` — 1 page(s), 4% coverage, ~$2.98, sonnet *(logged automatically by scripts/append_handoff_log.py)*
+- **2026-12-02** — Automated tailor run: `output/bayshore-client-service-manager-2026-12-02/` — 1 page(s), 15% coverage, ~$3.83, sonnet *(logged automatically by scripts/append_handoff_log.py)*
 - 2026-11-22: master.yaml `lgchem` company renamed "LG Chem Life Science (Thailand) Ltd." → "LG Chem Life Science Ltd." (user does not want location labelled); backup synced. Only affects future renders.
 - 2026-11-20: Added locations toggle (default off) — CLI flag, env var, web checkbox; 95 tests pass; image rebuild pending.
 - 2026-11-18: Portfolio URL is now chantamas.com (was jjoopjip.github.io): edited `master.yaml` line 63 (backup auto-syncs) and re-rendered resume + cover letter for genericbd-bdspecialist-2026-11-10. Other older output/ folders still show the old URL.
