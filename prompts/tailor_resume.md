@@ -170,8 +170,10 @@ only**:
   and every `hospitality` role are out, overriding the `server`/`additional`
   and timeline rules. The Boots timeline rule still applies.
 - Drop Canada-specific wording from the summary: omit the "Relocated to
-  Toronto" sentence (and its relocation framing). If the bank's `meta.location`
-  is Thailand, say where the candidate is based; never invent a location.
+  Toronto" sentence (and its relocation framing). Set `meta.location` to the
+  master's `meta.location_variants.thailand` string, copied verbatim (the
+  header then reads "Bangkok, Thailand"); every other `meta` field stays
+  verbatim. Never invent a location.
 - Prefer Thai-market evidence (Thai FDA, Thailand coverage tiers, Thai
   modern-trade chains). The Northeastern degree stays: it is a credential, not
   a location, and locations are hidden on the page by default.

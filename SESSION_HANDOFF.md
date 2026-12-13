@@ -13,6 +13,8 @@ this file only summarizes the current front line.
 
 ## What's done
 
+- **Thailand header variant (2026-12-13).** `meta.location_variants.thailand` = "Bangkok, Thailand" in master.yaml/example/sample; `tailor_resume.md` §3a2 sets it for Thailand-based JDs (validator already allows any variant). Docker rebuild needed. The older derived `master.th.yaml` (Pathum Thani) is superseded for the header; its meta has no variants, so don't mix it with new runs.
+
 - **Alberta relocation header (2026-12-13).** `master.yaml` `meta.location_variants.alberta` = "Toronto, ON (willing to relocate to Alberta)". `prompts/tailor_resume.md` §3a3: for Alberta-located JDs only, the agent sets `meta.location` to that string verbatim. `validate.py` lets `meta.location` equal the base OR any `location_variants` value (rest of `meta` still locked); schema allows `location_variants`. Test added; 96 pass. Needs a Docker rebuild (`docker build -t resume-gen .`) to take effect; not yet run on a real Alberta JD (header may wrap, check render). `output/thailand-market/master.th.yaml` is a derived copy without the variant, so Thai runs are unaffected.
 
 - **Header redesign, option A (2026-12-13).** `templates/resume.tex.j2`: left-aligned large name + accent profile tagline (`meta.taglines[profile]`, falls back to `general`; computed in `render_pdf.render_tex`), contact block right-aligned in 3 lines, heavy accent rule; section headings now accent-colored. The red KPI "impact line" (highlights) is **no longer rendered** (PDF or DOCX) because it duplicated the Summary; `prompts/tailor_resume.md` §4a retired it (agents must not write `highlights`), `coverage.instance_segments` no longer counts highlight labels. Schema/validator still accept `highlights` (old instances still validate). Saves ~2 lines/page; the existing §6 backfill rule (`lines_free` >= 2) fills them. Verified by re-rendering 3 existing instances (1 page each, header fits on one line). Tests 95 pass. Docker image rebuilt. Not yet run end-to-end through a fresh agent tailor run.
@@ -958,6 +960,13 @@ Highest-leverage remaining items:
 Full checklist with all sub-items and completion history: **`TODO.md`**.
 
 ## Log
+
+- **2026-12-13** — Automated tailor run: `output/nestle-scientific-education-liaison-2026-12-13/` — 1 page(s), 24% coverage, ~$2.23, sonnet *(logged automatically by scripts/append_handoff_log.py)*
+- **2026-12-13** — Automated tailor run: `output/nestle-regulatory-affairs-2026-12-13/` — 1 page(s), 24% coverage, ~$1.99, sonnet *(logged automatically by scripts/append_handoff_log.py)*
+- **2026-12-13** — Automated tailor run: `output/abbott-market-access-manager-2026-12-13/` — 1 page(s), 31% coverage, ~$2.94, sonnet *(logged automatically by scripts/append_handoff_log.py)*
+- **2026-12-13** — Automated tailor run: `output/toronto-public-health-grants-coordinator-2026-12-13/` — 1 page(s), 16% coverage, ~$2.69, sonnet *(logged automatically by scripts/append_handoff_log.py)*
+- **2026-12-13** — Automated tailor run: `output/veeva-business-consultant-2026-12-13/` — 1 page(s), 19% coverage, ~$2.24, sonnet *(logged automatically by scripts/append_handoff_log.py)*
+- 2026-12-13: Added thailand location variant (Bangkok, Thailand) for Thai JDs; prompt §3a2 updated; rebuild Docker.
 
 - 2026-12-13: Alberta-only "willing to relocate" header via meta.location_variants (prompt §3a3 + validator allowance + test); rebuild Docker.
 
