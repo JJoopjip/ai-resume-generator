@@ -565,7 +565,7 @@ to open that PDF, so its path is the headline, not a footnote.
 
 ## 7. Omissions report — write `omitted.md`
 
-Alongside `instance.yaml`, write `output/<company>-<role>-<date>/omitted.md`: a
+Alongside `instance.yaml`, write `output/<slug>/omitted.md`: a
 human-readable audit of **everything from `master.yaml` that did NOT make the
 final resume**, so a reviewer can see what was left on the table and put
 anything back. Write it once, reflecting the *final* rendered state (after any
@@ -601,7 +601,7 @@ omitted in a class, you may skip its rows, but the file must always exist.
 
 ## 8. Before you finish
 
-- Copy the job description to `output/<company>-<role>-<date>/job_description.txt`
+- Copy the job description to `output/<slug>/job_description.txt`
   as part of writing the output (audit trail).
 - Confirm every locked field in `instance.yaml` string-matches `master.yaml`
   for its id — this is what `validate.py` checks, so pre-checking it

@@ -335,10 +335,13 @@ file: $JD
 
 Do all of this without asking any questions:
 1. Read prompts/tailor_resume.md, $MASTER, and the job description ($JD).
-2. Pick an output slug '<company>-<role>-$TODAY$SLUG_SUFFIX' and create output/<slug>/.
-   If that folder already exists (a concurrent run may have just claimed it),
-   append '-b', then '-c', etc. until \`mkdir output/<slug>\` succeeds — never
-   write into a folder you didn't create yourself.
+2. Pick a base slug '<company>-<role>-$TODAY$SLUG_SUFFIX' (lowercase, hyphens), then
+   claim the folder by running: python3 scripts/claim_slug.py <base-slug>
+   It atomically creates output/<slug>/ and prints the slug it actually got
+   (the base, or '<base>-b', '-c', ... if that name was taken, e.g. same company
+   and title on the same day). Use EXACTLY the printed slug for every path from
+   here on. Never mkdir output/ folders yourself and never write into a folder
+   you didn't claim this way.
 3. Copy $JD to output/<slug>/job_description.txt (audit trail).
 4. Write output/<slug>/instance.yaml per the prompt: choose the profile, select
    and order bullets/highlights/skills, and include priority_order. Aim to fit

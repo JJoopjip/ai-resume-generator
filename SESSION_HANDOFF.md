@@ -13,6 +13,8 @@ this file only summarizes the current front line.
 
 ## What's done
 
+- **Slug collision guard (2026-12-13).** Same company+title on the same day used to rely on a soft prompt rule ("append -b until mkdir succeeds"), which an agent can skip and then overwrite the earlier run. `scripts/claim_slug.py <base>` now atomically mkdirs `output/<slug>/` (base, then -b, -c...) and prints the slug; `resume-gen` task step 2 calls it; `tailor_resume.md` paths say `<slug>`. 3 tests, 99 pass. Host-side only (no Docker rebuild). Not yet seen on a live run; the user's original "missing second job" case was not reproducible from output/ (every logged slug has its own folder), so the cause is unconfirmed.
+
 - **Thailand header variant (2026-12-13).** `meta.location_variants.thailand` = "Bangkok, Thailand" in master.yaml/example/sample; `tailor_resume.md` §3a2 sets it for Thailand-based JDs (validator already allows any variant). Docker rebuild needed. The older derived `master.th.yaml` (Pathum Thani) is superseded for the header; its meta has no variants, so don't mix it with new runs.
 
 - **Alberta relocation header (2026-12-13).** `master.yaml` `meta.location_variants.alberta` = "Toronto, ON (willing to relocate to Alberta)". `prompts/tailor_resume.md` §3a3: for Alberta-located JDs only, the agent sets `meta.location` to that string verbatim. `validate.py` lets `meta.location` equal the base OR any `location_variants` value (rest of `meta` still locked); schema allows `location_variants`. Test added; 96 pass. Needs a Docker rebuild (`docker build -t resume-gen .`) to take effect; not yet run on a real Alberta JD (header may wrap, check render). `output/thailand-market/master.th.yaml` is a derived copy without the variant, so Thai runs are unaffected.
@@ -961,6 +963,19 @@ Full checklist with all sub-items and completion history: **`TODO.md`**.
 
 ## Log
 
+- **2026-12-13** — Automated tailor run: `output/ubc-project-coordinator-2026-12-13/` — 1 page(s), 24% coverage, ~$2.79, sonnet *(logged automatically by scripts/append_handoff_log.py)*
+- **2026-12-13** — Automated tailor run: `output/university-of-alberta-research-coordinator-2026-12-13/` — 1 page(s), 12% coverage, ~$2.98, sonnet *(logged automatically by scripts/append_handoff_log.py)*
+- **2026-12-13** — Automated tailor run: `output/university-of-alberta-clinical-program-coordinator-2026-12-13/` — 1 page(s), 16% coverage, ~$2.52, sonnet *(logged automatically by scripts/append_handoff_log.py)*
+- **2026-12-13** — Automated tailor run: `output/_debug_mini/` — no metrics captured *(logged automatically by scripts/append_handoff_log.py)*
+- **2026-12-13** — Automated tailor run: `output/cancer-care-alberta-clinical-trials-coordinator-2026-12-13-b/` — 2 page(s) — overflow cap hit, 28% coverage, ~$2.92, sonnet *(logged automatically by scripts/append_handoff_log.py)*
+- **2026-12-13** — Automated tailor run: `output/cancer-care-alberta-clinical-trials-coordinator-2026-12-13/` — exit 1, ~$0.88, sonnet *(logged automatically by scripts/append_handoff_log.py)*
+- **2026-12-13** — Automated tailor run: `output/covenant-health-consultant-2026-12-13/` — exit 1, ~$1.17, sonnet *(logged automatically by scripts/append_handoff_log.py)*
+- **2026-12-13** — Automated tailor run: `output/champion-petfoods-commercialization-pm-2026-12-13/` — 1 page(s), 17% coverage, ~$3.15, sonnet *(logged automatically by scripts/append_handoff_log.py)*
+- **2026-12-13** — Automated tailor run: `output/toronto-business-intelligence-consultant-2026-12-13/` — 1 page(s), 24% coverage, ~$4.47, sonnet *(logged automatically by scripts/append_handoff_log.py)*
+- **2026-12-13** — Automated tailor run: `output/nestle-assistant-marketing-manager-2026-12-13-b/` — 1 page(s), 24% coverage, ~$3.04, sonnet *(logged automatically by scripts/append_handoff_log.py)*
+- 2026-12-13: Added scripts/claim_slug.py (atomic unique output slug) and wired it into resume-gen step 2 after a same-company/same-title run went missing.
+
+- **2026-12-13** — Automated tailor run: `output/nestle-assistant-marketing-manager-2026-12-13/` — 1 page(s), 23% coverage, ~$3.28, sonnet *(logged automatically by scripts/append_handoff_log.py)*
 - **2026-12-13** — Automated tailor run: `output/nestle-scientific-education-liaison-2026-12-13/` — 1 page(s), 24% coverage, ~$2.23, sonnet *(logged automatically by scripts/append_handoff_log.py)*
 - **2026-12-13** — Automated tailor run: `output/nestle-regulatory-affairs-2026-12-13/` — 1 page(s), 24% coverage, ~$1.99, sonnet *(logged automatically by scripts/append_handoff_log.py)*
 - **2026-12-13** — Automated tailor run: `output/abbott-market-access-manager-2026-12-13/` — 1 page(s), 31% coverage, ~$2.94, sonnet *(logged automatically by scripts/append_handoff_log.py)*
