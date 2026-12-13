@@ -13,6 +13,8 @@ this file only summarizes the current front line.
 
 ## What's done
 
+- **Thailand-market general resume (2026-12-13).** `output/general-bd-pm-thailand-2026-12-13/` (1 page, fast/Sonnet, ~$4). Header: Pathum Thani, Thailand. `master.yaml` `meta.phone` is now the Thai mobile number (see master.yaml) for ALL resumes (global; `meta.location` stays Toronto, ON). Thailand base is a derived bank `output/thailand-market/master.th.yaml` (git-ignored; = master.yaml with meta.location Pathum Thani and the "Relocated to Toronto" sentence replaced; run with `RESUME_GEN_MASTER=output/thailand-market/master.th.yaml`; it can drift from master.yaml). Dedup pass (no template change): summary is positioning-only (no restated bullets/years/PMP), GPA only in Education, PMP only in Certifications, banner only "5+ yrs". Those edits were hand-applied to that instance + th bank, since there is no automated duplicate check. Composite JD: `output/thailand-market/jd.txt`.
+
 - **Web default tier = fast (2026-11-17).** Fast Sonnet is the main path; Best quality is an opt-in button. Server default also `fast`.
 - **Screenshot-of-the-posting input (2026-11-05).** LinkedIn blocks copying a
   JD, so `scripts/jd_from_image.py` reads 1-8 screenshots via a short headless
@@ -623,6 +625,8 @@ this file only summarizes the current front line.
 
 Highest-leverage remaining items:
 
+- (2026-12-13) Optional: automate duplicate-content lint + a Thailand `meta` override so the th bank can't drift; the web UI has no Thailand option yet.
+
 0. **Resume refinement follow-ups (optional).** Step 9 DONE 2026-10-13
    (see Log). Open: (a) the tailor wrote an unbacked "scope, schedule, and
    budget" summary claim despite the §8 self-check (hand-fixed in the Lilly
@@ -950,6 +954,11 @@ Full checklist with all sub-items and completion history: **`TODO.md`**.
 
 ## Log
 
+- 2026-12-13: Added prompts/tailor_resume.md §3a2: Thailand-based JDs -> Thailand roles only (no thaifest/yorkta/restaurant/Toronto relocation line). Prompt-only, untested on a fresh run; the existing Thailand resume already complies. Header location still needs the th bank (or a meta override, see What's next).
+- 2026-12-13: Phone -> Thai mobile number in master.yaml (backup synced). Built Thailand-market general resume off a derived th master (Pathum Thani base) and hand-deduped summary/banner/education/certs. Template untouched. Follow-up idea: a deterministic duplicate-content lint in validate/coverage, and a first-class `--market th`/meta override instead of a derived bank.
+- **2026-12-13** — Automated tailor run: `output/general-bd-pm-thailand-2026-12-13/` — 1 page(s), 48% coverage, ~$4.00, sonnet *(logged automatically by scripts/append_handoff_log.py)*
+- **2026-12-08** — Automated tailor run: `output/hello-health-bd-manager-2026-12-08/` — 1 page(s), 31% coverage, ~$2.61, sonnet *(logged automatically by scripts/append_handoff_log.py)*
+- **2026-12-08** — Automated tailor run: `output/fmcg-brandmanager-2026-12-08/` — 1 page(s), 48% coverage, ~$2.96, sonnet *(logged automatically by scripts/append_handoff_log.py)*
 - 2026-12-07: Added opt-in `--pages=2` (RESUME_GEN_MAX_PAGES=2; default stays 1; page 2 kept only if 12+ lines; image rebuilt). master.yaml: 7 truthful skill items added (partnerships, opportunity assessment, project coordination, vendor selection, clinical research/CRO, HCP education, regulatory & quality standards), each backed by an existing bullet.
 - **2026-12-07** — Automated tailor run: `output/cancer-care-alberta-clinical-trials-coordinator-2026-12-07/` — 1 page(s), 16% coverage, ~$2.27, sonnet *(logged automatically by scripts/append_handoff_log.py)*
 - **2026-12-07** — Automated tailor run: `output/alimentiv-clinical-project-manager-2026-12-07/` — 1 page(s), 20% coverage, ~$3.05, sonnet *(logged automatically by scripts/append_handoff_log.py)*

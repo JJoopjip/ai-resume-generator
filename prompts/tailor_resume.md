@@ -159,6 +159,24 @@ point is that its dates sit in the timeline. On overflow
 (§6), prefer trimming `boots` down to a single bullet before removing the role
 entirely, so the dates stay visible.
 
+### 3a2. Thailand-based postings: Thai information only
+
+If the JD is based in Thailand (a Thai city/province, Thai company, or the
+posting says Thailand/Bangkok/ASEAN-local), select **Thailand-based content
+only**:
+
+- Include only roles whose `location` is Thailand (`winnergy`, `lgchem`,
+  `otsuka`, `boots`). Never include a Toronto/Canada role: `thaifest`, `yorkta`,
+  and every `hospitality` role are out, overriding the `server`/`additional`
+  and timeline rules. The Boots timeline rule still applies.
+- Drop Canada-specific wording from the summary: omit the "Relocated to
+  Toronto" sentence (and its relocation framing). If the bank's `meta.location`
+  is Thailand, say where the candidate is based; never invent a location.
+- Prefer Thai-market evidence (Thai FDA, Thailand coverage tiers, Thai
+  modern-trade chains). The Northeastern degree stays: it is a credential, not
+  a location, and locations are hidden on the page by default.
+- Not applicable to non-Thailand postings, where the normal rules apply.
+
 ### 3b. Volunteer work — the thaifest role (relevance-gated)
 
 `master.yaml` has a `thaifest` role (Public Relations Volunteer, Thai Festival
