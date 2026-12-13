@@ -29,6 +29,10 @@
       "properties": {
         "name": { "type": "string" },
         "location": { "type": "string" },
+        "location_variants": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        },
         "phone": { "type": "string" },
         "email": { "type": "string" },
         "linkedin": { "type": "string" },

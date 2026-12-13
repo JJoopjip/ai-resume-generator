@@ -216,6 +216,18 @@ def test_meta_mismatch(valid_instance, master, schema):
     assert any(e["code"] == "locked_field_mismatch" and e["field"] == "meta" for e in errors)
 
 
+def test_meta_location_variant_allowed(valid_instance, master, schema):
+    master = copy.deepcopy(master)
+    master["meta"]["location_variants"] = {"alberta": "Exampleville, ON (willing to relocate to Alberta)"}
+    instance = copy.deepcopy(valid_instance)
+    instance["meta"] = copy.deepcopy(master["meta"])
+    instance["meta"]["location"] = master["meta"]["location_variants"]["alberta"]
+    assert not any(e["field"] == "meta" for e in v.validate(instance, master, schema) if "field" in e)
+    instance["meta"]["location"] = "Calgary, AB"
+    errors = v.validate(instance, master, schema)
+    assert any(e["code"] == "locked_field_mismatch" and e["field"] == "meta" for e in errors)
+
+
 def test_missing_required_field_fails_structure(valid_instance, master, schema):
     instance = copy.deepcopy(valid_instance)
     del instance["summary"]

@@ -13,6 +13,10 @@ this file only summarizes the current front line.
 
 ## What's done
 
+- **Alberta relocation header (2026-12-13).** `master.yaml` `meta.location_variants.alberta` = "Toronto, ON (willing to relocate to Alberta)". `prompts/tailor_resume.md` §3a3: for Alberta-located JDs only, the agent sets `meta.location` to that string verbatim. `validate.py` lets `meta.location` equal the base OR any `location_variants` value (rest of `meta` still locked); schema allows `location_variants`. Test added; 96 pass. Needs a Docker rebuild (`docker build -t resume-gen .`) to take effect; not yet run on a real Alberta JD (header may wrap, check render). `output/thailand-market/master.th.yaml` is a derived copy without the variant, so Thai runs are unaffected.
+
+- **Header redesign, option A (2026-12-13).** `templates/resume.tex.j2`: left-aligned large name + accent profile tagline (`meta.taglines[profile]`, falls back to `general`; computed in `render_pdf.render_tex`), contact block right-aligned in 3 lines, heavy accent rule; section headings now accent-colored. The red KPI "impact line" (highlights) is **no longer rendered** (PDF or DOCX) because it duplicated the Summary; `prompts/tailor_resume.md` §4a retired it (agents must not write `highlights`), `coverage.instance_segments` no longer counts highlight labels. Schema/validator still accept `highlights` (old instances still validate). Saves ~2 lines/page; the existing §6 backfill rule (`lines_free` >= 2) fills them. Verified by re-rendering 3 existing instances (1 page each, header fits on one line). Tests 95 pass. Docker image rebuilt. Not yet run end-to-end through a fresh agent tailor run.
+
 - **Thailand-market general resume (2026-12-13).** `output/general-bd-pm-thailand-2026-12-13/` (1 page, fast/Sonnet, ~$4). Header: Pathum Thani, Thailand. `master.yaml` `meta.phone` is now the Thai mobile number (see master.yaml) for ALL resumes (global; `meta.location` stays Toronto, ON). Thailand base is a derived bank `output/thailand-market/master.th.yaml` (git-ignored; = master.yaml with meta.location Pathum Thani and the "Relocated to Toronto" sentence replaced; run with `RESUME_GEN_MASTER=output/thailand-market/master.th.yaml`; it can drift from master.yaml). Dedup pass (no template change): summary is positioning-only (no restated bullets/years/PMP), GPA only in Education, PMP only in Certifications, banner only "5+ yrs". Those edits were hand-applied to that instance + th bank, since there is no automated duplicate check. Composite JD: `output/thailand-market/jd.txt`.
 
 - **Web default tier = fast (2026-11-17).** Fast Sonnet is the main path; Best quality is an opt-in button. Server default also `fast`.
@@ -623,6 +627,7 @@ this file only summarizes the current front line.
 
 ## What's next
 
+- (2026-12-13) Run one fresh tailor run to confirm the agent backfills the freed ~2 lines and no longer emits `highlights`. Possible follow-up: two-column strip for Skills/Languages to free more space; trim summary to positioning only (see Thailand dedup).
 Highest-leverage remaining items:
 
 - (2026-12-13) Optional: automate duplicate-content lint + a Thailand `meta` override so the th bank can't drift; the web UI has no Thailand option yet.
@@ -954,6 +959,17 @@ Full checklist with all sub-items and completion history: **`TODO.md`**.
 
 ## Log
 
+- 2026-12-13: Alberta-only "willing to relocate" header via meta.location_variants (prompt §3a3 + validator allowance + test); rebuild Docker.
+
+- **2026-12-13** — Automated tailor run: `output/nutrien-project-coordinator-2026-12-13/` — 1 page(s), 36% coverage, ~$2.84, sonnet *(logged automatically by scripts/append_handoff_log.py)*
+- **2026-12-13** — Automated tailor run: `output/thermofisher-research-scientist-2026-12-13/` — 1 page(s), 35% coverage, ~$4.33, sonnet *(logged automatically by scripts/append_handoff_log.py)*
+- **2026-12-13** — Automated tailor run: `output/alignerr-oncology-clinical-researcher-2026-12-13/` — 1 page(s), 40% coverage, ~$3.25, sonnet *(logged automatically by scripts/append_handoff_log.py)*
+- **2026-12-13** — Automated tailor run: `output/ontariohealth-senioranalyst-2026-12-13/` — 1 page(s), 28% coverage, ~$4.01, sonnet *(logged automatically by scripts/append_handoff_log.py)*
+- **2026-12-13** — Automated tailor run: `output/cda-amc-pharmaceutical-reviews-officer-2026-12-13/` — 1 page(s), 8% coverage, ~$4.93, sonnet *(logged automatically by scripts/append_handoff_log.py)*
+- **2026-12-13** — Automated tailor run: `output/astrazeneca-clinical-study-administrator-2026-12-13/` — 1 page(s), 14% coverage, ~$2.40, sonnet *(logged automatically by scripts/append_handoff_log.py)*
+- **2026-12-13** — Automated tailor run: `output/uhn-clinical-research-analyst-2026-12-13/` — 1 page(s), 36% coverage, ~$3.05, sonnet *(logged automatically by scripts/append_handoff_log.py)*
+- **2026-12-13** — Automated tailor run: `output/hugel-account-manager-2026-12-13/` — 1 page(s), 32% coverage, ~$2.23, sonnet *(logged automatically by scripts/append_handoff_log.py)*
+- 2026-12-13: Header option A built (name+tagline left, contact right, accent headings; KPI banner retired in PDF/DOCX/prompt/coverage). Why: banner duplicated Summary and wasted space. Re-rendered 3 instances OK.
 - 2026-12-13: Added prompts/tailor_resume.md §3a2: Thailand-based JDs -> Thailand roles only (no thaifest/yorkta/restaurant/Toronto relocation line). Prompt-only, untested on a fresh run; the existing Thailand resume already complies. Header location still needs the th bank (or a meta override, see What's next).
 - 2026-12-13: Phone -> Thai mobile number in master.yaml (backup synced). Built Thailand-market general resume off a derived th master (Pathum Thani base) and hand-deduped summary/banner/education/certs. Template untouched. Follow-up idea: a deterministic duplicate-content lint in validate/coverage, and a first-class `--market th`/meta override instead of a derived bank.
 - **2026-12-13** — Automated tailor run: `output/general-bd-pm-thailand-2026-12-13/` — 1 page(s), 48% coverage, ~$4.00, sonnet *(logged automatically by scripts/append_handoff_log.py)*

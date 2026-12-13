@@ -121,15 +121,14 @@ def render_docx(instance: dict, out_dir: Path) -> Path:
     contact_line = f"{meta['location']} | {meta['phone']} | {meta['email']} | {meta['linkedin']} | {meta['portfolio']}"
     _add_run(contact_p, contact_line)
 
-    if instance.get("highlights"):
-        impact_p = doc.add_paragraph()
-        impact_p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        impact_text = "   ·   ".join(
-            f"{h['value']} {h['label']}" for h in instance["highlights"]
-        )
-        impact_run = _add_run(impact_p, impact_text, bold=True)
-        impact_run.font.color.rgb = RGBColor.from_string(style.ACCENT_COLOR)
-        _set_edge_borders(impact_p, edges=("top", "bottom"))
+    taglines = meta.get("taglines") or {}
+    tagline = taglines.get(instance.get("profile")) or taglines.get("general")
+    if tagline:
+        tag_p = doc.add_paragraph()
+        tag_p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        tag_run = _add_run(tag_p, tagline, bold=True)
+        tag_run.font.color.rgb = RGBColor.from_string(style.ACCENT_COLOR)
+        _set_edge_borders(tag_p, edges=("bottom",))
 
     _add_heading(doc, "Summary")
     doc.add_paragraph(instance["summary"])

@@ -641,8 +641,6 @@ def instance_segments(instance: dict) -> list[str]:
         parts += [str(exp.get("title", "")), str(exp.get("company", ""))]
         for b in exp.get("bullets", []):
             parts.append(str(b.get("text", "")))
-    for hl in instance.get("highlights", []):
-        parts.append(str(hl.get("label", "")))
     for group in instance.get("skills", []):
         parts.append(str(group.get("label", "")))
         parts += [str(i) for i in group.get("items", [])]

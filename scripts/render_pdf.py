@@ -162,6 +162,9 @@ def render_tex(instance: dict, out_dir: Path, layout: dict) -> Path:
     safe_instance = _escape_recursive(instance)
     safe_instance["experience_groups"] = group_experience(safe_instance)
     safe_instance["layout"] = layout
+    taglines = (instance.get("meta") or {}).get("taglines") or {}
+    tagline = taglines.get(instance.get("profile")) or taglines.get("general") or ""
+    safe_instance["tagline"] = tex_escape(tagline).replace("·", r" \textperiodcentered{} ").strip()
 
     env = _jinja_env()
     template = env.get_template(TEMPLATE_NAME)

@@ -546,6 +546,13 @@ def validate(instance: dict, master: dict, schema: dict) -> list[dict]:
 
     meta_expected = master.get("meta")
     meta_actual = instance.get("meta")
+    # meta is locked, except meta.location may be swapped for one of the
+    # master's pre-approved meta.location_variants (e.g. an Alberta
+    # "willing to relocate" header). Anything else must match exactly.
+    if isinstance(meta_expected, dict) and isinstance(meta_actual, dict):
+        allowed = set((meta_expected.get("location_variants") or {}).values())
+        if meta_actual.get("location") in allowed:
+            meta_actual = {**meta_actual, "location": meta_expected.get("location")}
     if meta_actual != meta_expected:
         errors.append(
             _error(

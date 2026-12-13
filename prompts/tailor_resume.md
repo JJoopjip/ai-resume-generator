@@ -73,7 +73,7 @@ summary-support rule.) This is deliberate, not laziness: variants carry differen
 stages" while its `bd` variant states "12 new relationships" for the same
 underlying work) — swapping variants just to echo more of the JD's own
 keywords changes which achievement the reader actually sees, and can break
-§4a's "highlights should reinforce a selected bullet" rule. Chasing the
+the summary-support rule. Chasing the
 deterministic coverage score this way was tried and measured: it moved the
 score up while making the resume read worse (see `SESSION_HANDOFF.md`'s
 2026-07-28 A/B if you want the specifics) — do not repeat that mistake.
@@ -177,6 +177,17 @@ only**:
   a location, and locations are hidden on the page by default.
 - Not applicable to non-Thailand postings, where the normal rules apply.
 
+### 3a3. Alberta postings: relocation header
+
+If the JD's job location is in Alberta (Calgary, Edmonton, Red Deer,
+Lethbridge, Fort McMurray, or "Alberta"/"AB" anywhere in the location), set
+`meta.location` to the master's `meta.location_variants.alberta` string,
+copied verbatim, so the header reads "Toronto, ON (willing to relocate to
+Alberta)". Leave every other `meta` field verbatim. Do this only for postings
+located in Alberta, never for other provinces, Thailand, or fully remote roles
+with no Alberta location. Do not add a relocation sentence to the summary;
+the header line is the one statement. The cover letter may say it once.
+
 ### 3b. Volunteer work — the thaifest role (relevance-gated)
 
 `master.yaml` has a `thaifest` role (Public Relations Volunteer, Thai Festival
@@ -250,16 +261,12 @@ losing it to a rewrite. This is a wording nudge, not a rule to force every
 JD term in — do not distort a sentence's meaning or pad it just to land a
 keyword.
 
-## 4a. Highlights — the colored impact line
+## 4a. Highlights — retired
 
-`master.yaml` has a `highlights` bank of headline KPIs. Select **up to 3** that
-best match what the JD rewards, ordered most-relevant first, and copy each into
-`instance.yaml`'s `highlights` list as `{id, value, label}` — `value` and
-`label` are **locked** (verbatim from the bank, never rewritten); do not copy
-the bank's `profiles` field. Prefer highlights whose numbers also appear in a
-bullet you selected, so the line reinforces the body rather than floating alone.
-Omit the `highlights` key entirely if none are a good fit — the impact line then
-simply doesn't render.
+The header no longer renders a KPI/impact line (it duplicated the Summary and
+bullets). Do **not** write a `highlights` key into `instance.yaml`; the header
+shows the profile tagline from `meta.taglines` instead. Put the headline
+numbers in the Summary and bullets where they are backed by evidence.
 
 ## 4b. Restaurant & hospitality roles (`section: hospitality`)
 
@@ -357,10 +364,6 @@ experience:                       # list order doesn't matter: renderer sorts by
         text: "Opened the company's first B2C channel from scratch, ..."
       - id: win_retention
         text: "Sustained a 90% repeat-order rate ..."
-highlights:                       # optional; up to 3, most-relevant first
-  - { id: hl_engagement, value: "100%", label: "online-engagement growth" }
-  - { id: hl_retention,  value: "90%",  label: "customer retention" }
-  - { id: hl_skus,       value: "20+ SKUs", label: "across 4 pipelines" }
 projects:                         # optional; omit entirely if the page is tight
   - id: proj_jobsearch_tools      # must match an id in master.yaml.projects
     name: ...                     # copied verbatim (locked)
@@ -519,9 +522,6 @@ Read the exit code and the JSON on stdout:
   3. Cheap trims before cutting more substance: drop a basic-level language
      the JD doesn't ask for, or a `multinational_note` other than LG Chem's
      (§4d).
-  4. If still overflowing and the impact line is present, dropping a `highlights`
-     entry (or the whole `highlights` key) is a low-cost trim before cutting more
-     substantive bullets.
   Re-run after each cut.
 
 Cap at **5 render attempts total**. If still >1 page after 5 attempts, stop
